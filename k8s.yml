@@ -1,0 +1,18 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: sample-cronjob
+  namespace: default
+spec:
+  schedule: "*/2 * * * *"   # Runs every day at 2 AM (UTC)
+  successfulJobsHistoryLimit: 1  # Keep last 3 successful jobs
+  failedJobsHistoryLimit: 1      # Keep last failed job
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: reporting-job
+              image: k8-jobs:latest   # Replace with your Docker image
+              imagePullPolicy: IfNotPresent
